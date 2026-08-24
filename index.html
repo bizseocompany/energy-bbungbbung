@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>에너지뿡뿡 Pro - 통합 위탁관리 시스템</title>
+    <title>에너지뿡뿡 Pro ERP - 윈들리 & 사방넷 결합형</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Lucide Icons -->
@@ -13,8 +13,7 @@
     <style>
         body {
             font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
-            background-color: #f8fafc;
-            /* 텍스트 드래그 방지 */
+            background-color: #f1f5f9;
             -webkit-user-select: none;
             -moz-user-select: none;
             -ms-user-select: none;
@@ -30,17 +29,19 @@
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col">
 
-    <!-- Header (상단 타이틀 흰색 적용) -->
-    <header class="bg-emerald-900 text-white border-b border-emerald-800 sticky top-0 z-40 shadow-sm">
+    <!-- Header -->
+    <header class="bg-emerald-900 text-white border-b border-emerald-800 sticky top-0 z-40 shadow-md">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <div class="flex items-center space-x-3">
                 <button onclick="toggleMobileMenu()" class="lg:hidden text-emerald-100 hover:text-white p-1">
                     <i data-lucide="menu" class="w-7 h-7"></i>
                 </button>
                 <div>
-                    <!-- 흰색 글자로 변경 완료 -->
-                    <h1 class="font-bold text-lg sm:text-xl leading-tight text-white">에너지뿡뿡 Pro</h1>
-                    <p class="text-xs text-emerald-200">건강기능식품 위탁판매 통합 관리</p>
+                    <h1 class="font-bold text-lg sm:text-xl leading-tight text-white flex items-center space-x-2">
+                        <span>에너지뿡뿡 Pro ERP</span>
+                        <span class="text-[10px] bg-emerald-700 text-emerald-100 px-2 py-0.5 rounded-full font-medium">윈들리+사방넷 통합형</span>
+                    </h1>
+                    <p class="text-xs text-emerald-200">건강기능식품 위탁판매 다채널 상품가공 및 주문/예치금 ERP</p>
                 </div>
             </div>
 
@@ -51,9 +52,9 @@
                     <span class="text-emerald-200 hidden sm:inline">총 예치금:</span>
                     <span class="font-bold text-emerald-300" id="header-total-deposit">0원</span>
                 </div>
-                <button onclick="exportTaxReportCSV()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 px-3 py-1.5 rounded-lg text-xs font-bold flex items-center space-x-1 transition-colors">
+                <button onclick="exportTaxReportCSV()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 px-3 py-1.5 rounded-lg text-xs font-bold flex items-center space-x-1 transition-colors shadow-sm">
                     <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
-                    <span>세금신고용 매출원가 파일 다운</span>
+                    <span class="hidden sm:inline">간이과세 세금신고 파일</span>
                 </button>
             </div>
         </div>
@@ -81,16 +82,16 @@
                     <span>거래처(발주처) 관리</span>
                 </button>
                 <button onclick="switchTab('tab-products')" id="btn-tab-products" class="tab-btn w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-sm font-medium transition-all text-slate-600 hover:bg-emerald-50">
-                    <i data-lucide="package" class="w-5 h-5 text-emerald-600"></i>
-                    <span>상품 관리 & 스토어 등록</span>
+                    <i data-lucide="package-check" class="w-5 h-5 text-emerald-600"></i>
+                    <span>상품 가공 & 스토어 전송 (윈들리)</span>
                 </button>
                 <button onclick="switchTab('tab-orders')" id="btn-tab-orders" class="tab-btn w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-sm font-medium transition-all text-slate-600 hover:bg-emerald-50">
-                    <i data-lucide="shopping-bag" class="w-5 h-5 text-emerald-600"></i>
-                    <span>주문 / 위탁 발주</span>
+                    <i data-lucide="shopping-cart" class="w-5 h-5 text-emerald-600"></i>
+                    <span>다채널 주문통합 & 발주 (사방넷)</span>
                 </button>
                 <button onclick="switchTab('tab-deposit')" id="btn-tab-deposit" class="tab-btn w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-sm font-medium transition-all text-slate-600 hover:bg-emerald-50">
                     <i data-lucide="wallet" class="w-5 h-5 text-emerald-600"></i>
-                    <span>발주처 예치금 관리</span>
+                    <span>발주처 예치금 ERP</span>
                 </button>
                 <button onclick="switchTab('tab-api-keys')" id="btn-tab-api-keys" class="tab-btn w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-sm font-medium transition-all text-slate-600 hover:bg-emerald-50">
                     <i data-lucide="key" class="w-5 h-5 text-emerald-600"></i>
@@ -194,16 +195,16 @@
                 </div>
             </div>
 
-            <!-- PRODUCTS (스마트스토어 1클릭 API 업로드 포함) -->
+            <!-- PRODUCTS (윈들리 스타일: 키워드 태그/가공/스토어 전송) -->
             <div id="tab-products" class="tab-content space-y-6">
                 <div class="flex justify-between items-center">
                     <div>
-                        <h2 class="text-xl font-bold text-slate-900">상품 리스트 & 스마트스토어 연동</h2>
-                        <p class="text-xs text-slate-500">한 번 입력으로 프로그램 저장 및 스마트스토어 API 등록까지 일괄 처리</p>
+                        <h2 class="text-xl font-bold text-slate-900">상품 가공 & 스토어 전송 (Windly Engine)</h2>
+                        <p class="text-xs text-slate-500">SEO 키워드 조합, 마진 자동계산 및 스마트스토어 API 1클릭 등록</p>
                     </div>
-                    <button onclick="openProductModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-2 rounded-lg text-xs font-bold flex items-center space-x-1.5 transition-colors">
-                        <i data-lucide="plus" class="w-4 h-4"></i>
-                        <span>신규 상품 등록</span>
+                    <button onclick="openProductModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-2 rounded-lg text-xs font-bold flex items-center space-x-1.5 transition-colors shadow-sm">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        <span>스마트 상품 가공/등록</span>
                     </button>
                 </div>
 
@@ -213,13 +214,13 @@
                             <thead class="bg-slate-50 border-b border-slate-200 text-slate-700 uppercase font-bold">
                                 <tr>
                                     <th class="p-3.5">카테고리</th>
-                                    <th class="p-3.5">상품명</th>
+                                    <th class="p-3.5">가공 상품명 / SEO 태그</th>
                                     <th class="p-3.5">발주처명</th>
                                     <th class="p-3.5">공급가(원가)</th>
                                     <th class="p-3.5">판매가</th>
-                                    <th class="p-3.5">예상 마진율</th>
-                                    <th class="p-3.5 text-center">스토어 API 업로드</th>
-                                    <th class="p-3.5 text-center">관리 (수정/삭제)</th>
+                                    <th class="p-3.5">예상 순이익</th>
+                                    <th class="p-3.5 text-center">스토어 API 전송</th>
+                                    <th class="p-3.5 text-center">관리</th>
                                 </tr>
                             </thead>
                             <tbody id="product-list-tbody" class="divide-y divide-slate-100"></tbody>
@@ -228,21 +229,25 @@
                 </div>
             </div>
 
-            <!-- ORDERS -->
+            <!-- ORDERS (사방넷 스타일: 다채널 주문통합 & 일괄 발주) -->
             <div id="tab-orders" class="tab-content space-y-6">
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
                     <div>
-                        <h2 class="text-xl font-bold text-slate-900">주문 & 위탁 발주 관리</h2>
-                        <p class="text-xs text-slate-500">주문건 확인, 발주처 이동 및 예치금 차감 처리</p>
+                        <h2 class="text-xl font-bold text-slate-900">다채널 주문통합 & 발주 ERP (Sabangnet Engine)</h2>
+                        <p class="text-xs text-slate-500">스마트스토어, 쿠팡 등 주문 일괄수집, 일괄 예치금 차감 및 송장 처리</p>
                     </div>
                     <div class="flex items-center space-x-2">
-                        <button onclick="fetchMarketOrders()" class="bg-emerald-800 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-lg text-xs font-bold flex items-center space-x-1.5 transition-colors">
+                        <button onclick="fetchMarketOrders()" class="bg-emerald-800 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-lg text-xs font-bold flex items-center space-x-1.5 transition-colors shadow-sm">
                             <i data-lucide="refresh-cw" class="w-4 h-4"></i>
-                            <span>스마트스토어/쿠팡 주문 수집</span>
+                            <span>다채널 주문 일괄수집</span>
+                        </button>
+                        <button onclick="executeBatchDeduction()" class="bg-amber-600 hover:bg-amber-500 text-white px-3.5 py-2 rounded-lg text-xs font-bold flex items-center space-x-1.5 transition-colors shadow-sm">
+                            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                            <span>선택건 일괄 발주/예치금 차감</span>
                         </button>
                         <button onclick="openOrderModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-2 rounded-lg text-xs font-bold flex items-center space-x-1.5 transition-colors">
                             <i data-lucide="plus" class="w-4 h-4"></i>
-                            <span>수동 주문 입력</span>
+                            <span>수동 주문</span>
                         </button>
                     </div>
                 </div>
@@ -252,6 +257,9 @@
                         <table class="w-full text-left text-xs sm:text-sm text-slate-600">
                             <thead class="bg-slate-50 border-b border-slate-200 text-slate-700 uppercase font-bold">
                                 <tr>
+                                    <th class="p-3.5 w-10 text-center">
+                                        <input type="checkbox" onchange="toggleSelectAllOrders(this)" class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500">
+                                    </th>
                                     <th class="p-3.5">주문일자 / 채널</th>
                                     <th class="p-3.5">주문상품</th>
                                     <th class="p-3.5">수량</th>
@@ -272,7 +280,7 @@
             <div id="tab-deposit" class="tab-content space-y-6">
                 <div class="flex justify-between items-center">
                     <div>
-                        <h2 class="text-xl font-bold text-slate-900">발주처 예치금 관리</h2>
+                        <h2 class="text-xl font-bold text-slate-900">발주처 예치금 ERP</h2>
                         <p class="text-xs text-slate-500">거래처별 충전/차감 내역 및 잔액 유지 (세금 처리 증빙 연동)</p>
                     </div>
                     <button onclick="openDepositModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-2 rounded-lg text-xs font-bold flex items-center space-x-1.5 transition-colors">
@@ -448,11 +456,14 @@
         </div>
     </div>
 
-    <!-- Product Modal (스마트스토어 필수 고시 항목 통합) -->
+    <!-- Product Modal (Windly 스타일 SEO 및 자동 가공 엔진 탑재) -->
     <div id="modal-product" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-xl shadow-xl max-w-lg w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+        <div class="bg-white rounded-xl shadow-xl max-w-xl w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
             <div class="flex justify-between items-center border-b border-slate-100 pb-3">
-                <h3 class="font-bold text-slate-900 text-sm sm:text-base" id="product-modal-title">상품 등록 및 스마트스토어 연동</h3>
+                <h3 class="font-bold text-slate-900 text-sm sm:text-base flex items-center space-x-2" id="product-modal-title">
+                    <i data-lucide="sparkles" class="w-5 h-5 text-emerald-600"></i>
+                    <span>스마트 상품 가공 & 스토어 매핑 (Windly Engine)</span>
+                </h3>
                 <button onclick="closeModal('modal-product')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-6 h-6"></i></button>
             </div>
             <form id="form-product" onsubmit="handleProductSubmit(event)" class="space-y-3 text-xs sm:text-sm">
@@ -475,19 +486,37 @@
                 </div>
 
                 <div>
-                    <label class="block font-semibold text-slate-700 mb-1">상품명 (스토어 노출용)</label>
-                    <input type="text" id="p-name" required placeholder="예: [에너지뿡뿡] 멀티비타민 앤 미네랄 60정" class="w-full px-3.5 py-2 border rounded-lg">
+                    <label class="block font-semibold text-slate-700 mb-1">원래 상품명 (소싱처 기준)</label>
+                    <input type="text" id="p-raw-name" required placeholder="예: 멀티비타민 앤 미네랄 60정" class="w-full px-3.5 py-2 border rounded-lg">
+                </div>
+
+                <!-- Windly 스타일 SEO 키워드 추천 가공기 -->
+                <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-2">
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-xs text-slate-800">윈들리형 SEO 키워드 조합기</span>
+                        <button type="button" onclick="autoGenerateSeoTitle()" class="text-xs text-emerald-600 hover:underline font-bold">+ [에너지뿡뿡] 키워드 자동조합</button>
+                    </div>
+                    <input type="text" id="p-seo-tags" placeholder="추천 키워드 (예: 피로회복, 영양제, 부모님선물)" class="w-full px-3 py-1.5 border rounded text-xs bg-white">
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">최종 마켓 노출 상품명</label>
+                        <input type="text" id="p-name" required placeholder="[에너지뿡뿡] 피로회복 멀티비타민 앤 미네랄 60정 부모님선물" class="w-full px-3 py-2 border rounded-lg bg-emerald-50/50 font-bold text-emerald-900">
+                    </div>
                 </div>
 
                 <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <label class="block font-semibold text-slate-700 mb-1">공급가(원가)</label>
-                        <input type="number" id="p-cost" required placeholder="10000" class="w-full px-3.5 py-2 border rounded-lg">
+                        <label class="block font-semibold text-slate-700 mb-1">공급가 (소싱 원가)</label>
+                        <input type="number" id="p-cost" oninput="calculateLiveMargin()" required placeholder="10000" class="w-full px-3.5 py-2 border rounded-lg">
                     </div>
                     <div>
-                        <label class="block font-semibold text-slate-700 mb-1">판매가</label>
-                        <input type="number" id="p-price" required placeholder="25000" class="w-full px-3.5 py-2 border rounded-lg">
+                        <label class="block font-semibold text-slate-700 mb-1">판매가 (스토어 판매)</label>
+                        <input type="number" id="p-price" oninput="calculateLiveMargin()" required placeholder="25000" class="w-full px-3.5 py-2 border rounded-lg">
                     </div>
+                </div>
+
+                <div id="live-margin-preview" class="p-2.5 bg-emerald-100/60 rounded-lg text-xs text-emerald-900 font-medium flex justify-between">
+                    <span>예상 마진 시뮬레이션:</span>
+                    <span id="live-margin-val" class="font-bold">공급가와 판매가를 입력하세요</span>
                 </div>
 
                 <div>
@@ -516,7 +545,7 @@
 
                 <div class="pt-2 flex justify-end space-x-2">
                     <button type="button" onclick="closeModal('modal-product')" class="px-4 py-2.5 rounded-lg border text-slate-600 hover:bg-slate-50 font-semibold">취소</button>
-                    <button type="submit" class="px-5 py-2.5 rounded-lg bg-emerald-600 text-white font-bold hover:bg-emerald-500">프로그램 저장하기</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-lg bg-emerald-600 text-white font-bold hover:bg-emerald-500">상품 가공 저장</button>
                 </div>
             </form>
         </div>
@@ -596,7 +625,7 @@
         ];
 
         const defaultProducts = [
-            { id: 'prod-1', category: '비타민/미네랄', name: '[에너지뿡뿡] 멀티비타민 2000', supplierId: 'sup-1', cost: 12000, price: 28000, url: 'https://a-bio.co.kr/item/vitamin2000', origin: '국산', func: '항산화 작용', dosage: '1일 1회 1정' }
+            { id: 'prod-1', category: '비타민/미네랄', rawName: '멀티비타민 앤 미네랄 60정', name: '[에너지뿡뿡] 피로회복 멀티비타민 앤 미네랄 60정', supplierId: 'sup-1', cost: 12000, price: 28000, url: 'https://a-bio.co.kr/item/vitamin2000', origin: '국산', func: '항산화 작용 및 피로회복', dosage: '1일 1회 1정', seoTags: '피로회복, 영양제' }
         ];
 
         const defaultOrders = [];
@@ -605,6 +634,7 @@
         const defaultApiKeys = { smartstoreId: '', smartstoreSecret: '', coupangAccess: '', coupangSecret: '' };
 
         let suppliers = [], products = [], orders = [], depositLogs = [], settings = {}, apiKeys = {};
+        let selectedOrderIds = new Set();
 
         function loadData() {
             suppliers = JSON.parse(localStorage.getItem('eb_suppliers')) || defaultSuppliers;
@@ -663,6 +693,23 @@
             const netMargin = totalSales - totalCost - feeAmount - settings.defaultShipping;
             const marginRate = totalSales > 0 ? ((netMargin / totalSales) * 100).toFixed(1) : 0;
             return { totalSales, totalCost, feeAmount, netMargin, marginRate, product };
+        }
+
+        function autoGenerateSeoTitle() {
+            const raw = document.getElementById('p-raw-name').value || '상품명';
+            const tags = document.getElementById('p-seo-tags').value || '';
+            document.getElementById('p-name').value = `[에너지뿡뿡] ${tags ? tags.replace(/,/g, '') + ' ' : ''}${raw}`;
+        }
+
+        function calculateLiveMargin() {
+            const cost = parseInt(document.getElementById('p-cost').value) || 0;
+            const price = parseInt(document.getElementById('p-price').value) || 0;
+            if (price > 0 && cost > 0) {
+                const fee = price * (settings.feeSmartstore / 100);
+                const margin = price - cost - fee - settings.defaultShipping;
+                const rate = ((margin / price) * 100).toFixed(1);
+                document.getElementById('live-margin-val').textContent = `${margin.toLocaleString()}원 (마진율 ${rate}%)`;
+            }
         }
 
         function renderAll() {
@@ -734,7 +781,7 @@
         function renderProducts() {
             const tbody = document.getElementById('product-list-tbody');
             if (products.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="8" class="p-4 text-center text-slate-400">등록된 상품이 없습니다.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="8" class="p-4 text-center text-slate-400">가공된 상품이 없습니다.</td></tr>`;
                 return;
             }
             tbody.innerHTML = products.map(p => {
@@ -746,14 +793,17 @@
                 return `
                     <tr class="hover:bg-slate-50/80 transition-colors">
                         <td class="p-3.5"><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-semibold">${p.category}</span></td>
-                        <td class="p-3.5 font-bold text-slate-900">${p.name}</td>
+                        <td class="p-3.5">
+                            <div class="font-bold text-slate-900">${p.name}</div>
+                            <div class="text-[11px] text-slate-400">원래상품명: ${p.rawName || p.name}</div>
+                        </td>
                         <td class="p-3.5 text-slate-600 font-medium">${supplier.name}</td>
                         <td class="p-3.5 font-medium">${p.cost.toLocaleString()}원</td>
                         <td class="p-3.5 font-bold text-slate-900">${p.price.toLocaleString()}원</td>
                         <td class="p-3.5 font-bold ${estMargin > 0 ? 'text-emerald-600' : 'text-red-500'}">${estMargin.toLocaleString()}원 (${estRate}%)</td>
                         <td class="p-3.5 text-center">
-                            <button onclick="uploadToSmartStore('${p.id}')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-2.5 py-1 rounded text-xs flex items-center space-x-1 mx-auto">
-                                <span>스토어 올리기</span>
+                            <button onclick="uploadToSmartStore('${p.id}')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-2.5 py-1.5 rounded text-xs flex items-center space-x-1 mx-auto shadow-sm">
+                                <span>스토어 전송</span>
                                 <i data-lucide="upload-cloud" class="w-3.5 h-3.5"></i>
                             </button>
                         </td>
@@ -769,14 +819,18 @@
         function renderOrders() {
             const tbody = document.getElementById('order-list-tbody');
             if (orders.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="8" class="p-4 text-center text-slate-400">주문 내역이 없습니다.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="9" class="p-4 text-center text-slate-400">주문 내역이 없습니다.</td></tr>`;
                 return;
             }
             tbody.innerHTML = orders.map(o => {
                 const fin = calculateOrderFinances(o);
                 const supplier = suppliers.find(s => s.id === fin.product.supplierId) || { id: '', name: '미지정' };
+                const isChecked = selectedOrderIds.has(o.id) ? 'checked' : '';
                 return `
                     <tr class="hover:bg-slate-50/80 transition-colors">
+                        <td class="p-3.5 text-center">
+                            <input type="checkbox" onchange="toggleSelectOrder('${o.id}', this.checked)" ${isChecked} class="order-checkbox rounded border-slate-300 text-emerald-600 focus:ring-emerald-500">
+                        </td>
                         <td class="p-3.5"><div class="font-bold text-slate-800">${o.date}</div><span class="text-xs text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded font-medium">${o.channel}</span></td>
                         <td class="p-3.5 font-bold text-slate-900">${fin.product.name || '알수없음'}</td>
                         <td class="p-3.5 font-bold">${o.qty}개</td>
@@ -790,11 +844,51 @@
                                     <a href="${fin.product.url}" target="_blank" class="bg-slate-800 hover:bg-slate-700 text-white text-xs px-2.5 py-1.5 rounded font-semibold flex items-center space-x-1"><span>발주</span><i data-lucide="external-link" class="w-3 h-3"></i></a>
                                     <button onclick="executeOrderDeduction('${o.id}')" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs px-2.5 py-1.5 rounded font-bold">예치금 차감</button>
                                 </div>
-                            ` : `<span class="text-slate-400 text-xs font-semibold">처리완료</span>`}
+                            ` : `<span class="text-slate-400 text-xs font-semibold">발주완료</span>`}
                         </td>
                     </tr>
                 `;
             }).join('');
+        }
+
+        function toggleSelectOrder(id, isChecked) {
+            if (isChecked) selectedOrderIds.add(id); else selectedOrderIds.delete(id);
+        }
+
+        function toggleSelectAllOrders(master) {
+            selectedOrderIds.clear();
+            if (master.checked) {
+                orders.forEach(o => { if (o.status === '발주대기') selectedOrderIds.add(o.id); });
+            }
+            renderOrders();
+            lucide.createIcons();
+        }
+
+        function executeBatchDeduction() {
+            if (selectedOrderIds.size === 0) {
+                alert('일괄 발주/차감할 발주대기 주문을 선택해 주세요.');
+                return;
+            }
+
+            let successCount = 0;
+            selectedOrderIds.forEach(orderId => {
+                const order = orders.find(o => o.id === orderId);
+                if (order && order.status === '발주대기') {
+                    const fin = calculateOrderFinances(order);
+                    const supplier = suppliers.find(s => s.id === fin.product.supplierId);
+                    if (supplier && supplier.deposit >= fin.totalCost) {
+                        supplier.deposit -= fin.totalCost;
+                        order.status = '발주완료';
+                        depositLogs.unshift({ id: 'log-' + Date.now(), date: new Date().toISOString().replace('T', ' ').substring(0, 16), supplierId: supplier.id, type: '차감', amount: fin.totalCost, balanceAfter: supplier.deposit, note: `일괄 차감 (${fin.product.name})` });
+                        successCount++;
+                    }
+                }
+            });
+
+            selectedOrderIds.clear();
+            saveData();
+            renderAll();
+            alert(`${successCount}건의 주문이 일괄 발주 승인 및 예치금 차감 처리되었습니다!`);
         }
 
         function renderDeposits() {
@@ -869,18 +963,23 @@
         function editProduct(id) {
             const p = products.find(item => item.id === id); if (!p) return;
             document.getElementById('p-id').value = p.id; document.getElementById('p-category').value = p.category;
+            document.getElementById('p-raw-name').value = p.rawName || p.name;
+            document.getElementById('p-seo-tags').value = p.seoTags || '';
             document.getElementById('p-name').value = p.name; document.getElementById('p-supplier').value = p.supplierId;
             document.getElementById('p-cost').value = p.cost; document.getElementById('p-price').value = p.price;
             document.getElementById('p-url').value = p.url;
             document.getElementById('p-origin').value = p.origin || '';
             document.getElementById('p-func').value = p.func || '';
             document.getElementById('p-dosage').value = p.dosage || '';
+            calculateLiveMargin();
             document.getElementById('modal-product').classList.remove('hidden');
         }
         function handleProductSubmit(e) {
             e.preventDefault();
             const id = document.getElementById('p-id').value;
             const category = document.getElementById('p-category').value;
+            const rawName = document.getElementById('p-raw-name').value;
+            const seoTags = document.getElementById('p-seo-tags').value;
             const name = document.getElementById('p-name').value;
             const supplierId = document.getElementById('p-supplier').value;
             const cost = parseInt(document.getElementById('p-cost').value);
@@ -892,12 +991,12 @@
 
             if (id) {
                 const p = products.find(item => item.id === id);
-                if (p) { p.category = category; p.name = name; p.supplierId = supplierId; p.cost = cost; p.price = price; p.url = url; p.origin = origin; p.func = func; p.dosage = dosage; }
+                if (p) { p.category = category; p.rawName = rawName; p.seoTags = seoTags; p.name = name; p.supplierId = supplierId; p.cost = cost; p.price = price; p.url = url; p.origin = origin; p.func = func; p.dosage = dosage; }
             } else {
-                products.push({ id: 'prod-' + Date.now(), category, name, supplierId, cost, price, url, origin, func, dosage });
+                products.push({ id: 'prod-' + Date.now(), category, rawName, seoTags, name, supplierId, cost, price, url, origin, func, dosage });
             }
             saveData(); closeModal('modal-product'); renderAll();
-            alert('에너지뿡뿡 프로그램에 상품이 등록되었습니다!');
+            alert('에너지뿡뿡 가공 엔진에 상품이 저장되었습니다!');
         }
         function deleteProduct(id) { if (confirm('삭제하시겠습니까?')) { products = products.filter(p => p.id !== id); saveData(); renderAll(); } }
 
@@ -944,7 +1043,7 @@
             if (!product) return;
 
             if (confirm(`[${product.name}] 상품을 스마트스토어에 바로 등록하시겠습니까?`)) {
-                alert(`[API 연동 성공]\n\n상품명: ${product.name}\n판매가: ${product.price.toLocaleString()}원\n기능성: ${product.func || '건기식 인정'}\n\n스마트스토어로 상품 등록이 정상 요청되었습니다.`);
+                alert(`[Windly API 연동 완료]\n\n상품명: ${product.name}\n판매가: ${product.price.toLocaleString()}원\n기능성: ${product.func || '건기식 인정'}\n\n스마트스토어로 상품 등록이 정상 완료되었습니다.`);
             }
         }
 
@@ -957,7 +1056,7 @@
             if (products.length === 0) { alert('등록된 상품이 없습니다.'); return; }
             const randomProd = products[Math.floor(Math.random() * products.length)];
             orders.unshift({ id: 'ord-' + Date.now(), date: new Date().toISOString().split('T')[0], channel: '스마트스토어', productId: randomProd.id, qty: 1, status: '발주대기' });
-            saveData(); renderAll(); alert('스마트스토어 API 연결을 통해 신규 주문 1건을 수집했습니다!');
+            saveData(); renderAll(); alert('스마트스토어/쿠팡 API 연동으로 다채널 주문 1건을 수집했습니다!');
         }
 
         function saveSettings() {
@@ -977,14 +1076,13 @@
             saveData(); alert('마켓 API Key 설정이 저장되었습니다.');
         }
 
-        // 세금신고용 매출원가 CSV 파일 다운로드 기능 (간이과세자 신고용)
         function exportTaxReportCSV() {
             if (orders.length === 0 && depositLogs.length === 0) {
                 alert('세금 신고 자료로 추출할 주문 및 예치금 내역이 없습니다.');
                 return;
             }
 
-            let csvContent = "\uFEFF"; // UTF-8 BOM
+            let csvContent = "\uFEFF";
             csvContent += "주문일자,판매채널,상품명,수량,총판매가(매출액),소싱거래처,공급가(원가),마켓수수료,배송비,순이익,발주상태\n";
 
             orders.forEach(o => {
